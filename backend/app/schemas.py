@@ -29,3 +29,25 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class TimecodeImportPayload(BaseModel):
+    """外部时码导入：支持结构化 records 或直接粘贴 CSV 文本。"""
+
+    source_ref: str = ""
+    supplier: str
+    fps: int = 25
+    origin_seconds: float = 0
+    records: list[dict[str, Any]] = Field(default_factory=list)
+    raw_csv: str = ""
+
+
+class OriginCorrectionPayload(BaseModel):
+    supplier: str
+    source_ref: str = ""
+    new_origin_seconds: float
+
+
+class AlignmentRequestPayload(BaseModel):
+    supplier: str
+    segment_code: str

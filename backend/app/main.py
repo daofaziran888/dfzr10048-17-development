@@ -5,14 +5,21 @@
 """
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
 
 app = FastAPI(title="拾影工坊 · 音视频采集与转写结构化平台", version="1.0.0")
+
+
+@app.exception_handler(ValueError)
+def value_error_handler(_: Request, exc: ValueError) -> JSONResponse:
+    """领域校验失败（帧率非法、原点更正无批次、无效区间对齐等）统一返回 400。"""
+    return JSONResponse(status_code=400, content={"ok": False, "message": str(exc)})
 
 app.add_middleware(
     CORSMiddleware,

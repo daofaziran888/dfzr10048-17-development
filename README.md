@@ -81,5 +81,25 @@ npm run dev
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
 
+## 外部时码导入与字幕对齐领取链路
+
+语音分段页（`/speech_segment`）新增外部时码文件入口，字幕对齐页（`/subtitle_align`）
+从确认批次领取输入，后端由 `app/pipeline/external_timecode_importer.py` 与
+`app/services/timecode_import.py` 承载：
+
+| 接口 | 用途 |
+| --- | --- |
+| `POST /api/timecode-import/preview` | 读取数据源与供应批次原点，按帧率换算节目时码，预览不落库 |
+| `POST /api/timecode-import/confirm` | 确认导入，有效分段登记批次并回写语音分段表 |
+| `POST /api/timecode-import/correct-origin` | 供片方更正原点，按新原点重算并给出首段重审结论 |
+| `GET /api/timecode-import/claim` | 字幕对齐领取本批确认且节目区间有效的分段 |
+| `POST /api/timecode-import/alignment-requests` | 提交对齐请求，回带采用批次与首段是否需要重审 |
+| `GET /api/timecode-import/batches` | 供应批次与确认键追溯 |
+
+规则：25fps 且节目第 10 秒为原点时，供应商第 25 帧换算为节目第 11 秒；同供应商同段
+重报不新增记录；负偏移换算后落在节目之前或越过片尾的区间只显示超界原因，不交给字幕
+对齐；原点更正产生新批次，已对齐首段返回是否需要重审，另一供应商的同编号分段与既有
+对齐不受影响。
+
 领域：数据工程
 子方向：数据采集、爬虫与RPA

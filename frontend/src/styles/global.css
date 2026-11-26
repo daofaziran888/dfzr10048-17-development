@@ -70,3 +70,21 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 外部时码导入面板 */
+.tc-panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+.tc-panel-head h3 { margin: 0 0 6px; font-size: 15px; }
+.tc-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.tc-csv-field { grid-column: 1 / -1; }
+.tc-csv-field textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: monospace; resize: vertical; }
+.tc-form .page-actions { grid-column: 1 / -1; }
+.tc-origin-form { margin-top: 14px; border-top: 1px solid #f0f2f5; padding-top: 12px; }
+.tc-origin-form h4 { margin: 0 0 8px; font-size: 14px; }
+.tc-preview { margin-top: 12px; }
+.tc-preview table { margin-top: 8px; }
+.tc-message { margin-top: 10px; font-size: 13px; padding: 8px 10px; border-radius: 6px; }
+.tc-message.tc-ok { background: #ecfdf3; color: #027a48; }
+.tc-message.tc-bad { background: #fef3f2; color: #b42318; }
+.tc-ok { color: #027a48; font-weight: 600; }
+.tc-bad { color: #b42318; font-weight: 600; }
+.tc-review-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #b42318; }
+tr[data-invalid='true'] td { background: #fef6f5; }

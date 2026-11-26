@@ -28,6 +28,9 @@
       </span>
     </p>
 
+    <TimecodeImportPanel v-if="meta.key === 'speech_segment'" @confirmed="reload" />
+    <AlignClaimPanel v-else-if="meta.key === 'subtitle_align'" @aligned="reload" />
+
     <form class="filter-bar" @submit.prevent="reload">
       <label v-for="field in filterFields" :key="field" class="filter-item">
         <span>{{ field }}</span>
@@ -103,6 +106,8 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import AlignClaimPanel from '@/domain/AlignClaimPanel.vue'
+import TimecodeImportPanel from '@/domain/TimecodeImportPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()
